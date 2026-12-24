@@ -5,9 +5,9 @@ This project implements an ESP32-based password-protected smart lock using an ES
 
 ## Week 4 Objectives
 - Test the implemented smart lock features using Wokwi.
-- Record the results of 10 test scenarios.
-- Identify and fix any issues found during testing.
-- Document the project and record a demonstration video.
+- Run and verify 10 test scenarios.
+- Check the system's authentication, timing, lockout and PIN-management behaviour.
+- Document the project and prepare a demonstration recording.
 
 ## Implemented Features
 - PIN-based authentication.
@@ -33,14 +33,26 @@ This project implements an ESP32-based password-protected smart lock using an ES
 - ESP32Servo library
 - ESP32 Preferences (NVS)
 
-## Testing
-The project is tested using the 10 scenarios listed in [`test-checklist.md`](test-checklist.md).
+## Testing and Verification
+All 10 scenarios in [`test-checklist.md`](test-checklist.md) were executed and verified successfully in the Wokwi simulation.
 
-Update the checklist with the actual result of each test. Mark a scenario as **PASS** only after verifying its expected result in the simulation.
+The tests covered:
+1. Correct PIN authentication and unlocking.
+2. Rejection of an incorrect PIN.
+3. Lockout after three consecutive incorrect PIN attempts.
+4. Rejection of authentication attempts during lockout.
+5. Return to normal operation after the 30-second lockout.
+6. Automatic relocking after 10 seconds.
+7. Clearing entered PIN digits using `*`.
+8. Verification of the existing PIN before changing it.
+9. Saving a new PIN after confirmation.
+10. Restarting the simulation and checking the saved PIN.
+
+**Test result: 10/10 scenarios passed in simulation.**
 
 ## Simulation
 - Platform: Wokwi
-- Project URL: Add your Wokwi project URL here.
+- Project URL: https://wokwi.com/projects/484272158639607809
 
 ## Demonstration
 Record a short screen demonstration showing:
@@ -51,10 +63,10 @@ Record a short screen demonstration showing:
 5. PIN change using the old PIN.
 6. Restarting the simulation and testing the updated PIN.
 
-Demo video: Add your video link here.
+Demo video: https://youtu.be/EMrCHIYN3qo
 
 ## Learning Outcomes
-Through this project, I practised embedded-system testing and debugging, PIN-based authentication, finite state machine implementation, non-blocking timing with `millis()`, and persistent data storage using ESP32 Preferences.
+Through this project, I practised systematic embedded-system testing and verification, debugging, PIN-based authentication, finite state machine implementation, non-blocking timing with `millis()`, and persistent data storage using ESP32 Preferences. I also learned how to document test coverage and communicate project results clearly.
 
 ## Note
-This project is currently being validated in Wokwi simulation. Simulation persistence behaviour may differ from actual ESP32 hardware flash-storage behaviour.
+The features were tested in Wokwi simulation. Persistence results in simulation may differ from actual ESP32 hardware flash-storage behaviour; physical power-cycle testing is separate.
